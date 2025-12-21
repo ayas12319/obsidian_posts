@@ -10,17 +10,17 @@ def run_cmd(cmd):
         subprocess.run(cmd, shell=True, check=True)
         return True
     except subprocess.CalledProcessError as e:
-        print(f"❌ 命令执行失败: {e}")
+        print(f" 命令执行失败: {e}")
         return False
 
 def main():
-    print("🚀 开始自动Git推送流程...\n")
+    print(" 开始自动Git推送流程...\n")
 
     # 1. 检查是否有未提交的更改
     print("1. 检查仓库状态...")
     result = subprocess.run("git status --porcelain", shell=True, capture_output=True, text=True)
     if not result.stdout.strip():
-        print("📭 工作区是干净的，没有需要提交的更改。")
+        print(" 工作区是干净的，没有需要提交的更改。")
         return
 
     # 2. 添加所有更改
@@ -44,9 +44,9 @@ def main():
     remote_branch = "master"  # 如果使用 'main' 分支，请修改此处
     print(f"5. 推送更改到 origin/{remote_branch}...")
     if run_cmd(f"git push origin {remote_branch}"):
-        print(f"\n✅ 所有步骤完成！更改已成功推送到远程仓库。")
+        print(f"\n 所有步骤完成！更改已成功推送到远程仓库。")
     else:
-        print("\n⚠️  推送失败，请检查网络连接或远程仓库设置。")
+        print("\n 推送失败，请检查网络连接或远程仓库设置。")
 
 if __name__ == "__main__":
     main()
